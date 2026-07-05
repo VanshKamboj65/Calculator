@@ -1,0 +1,125 @@
+<html>
+<head>
+    <title>Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgb(58, 58, 58);
+        }
+        .calculator {
+            border: 1px solid #7d7b7b;
+            padding: 30px;
+            border-radius: 10px;
+            background: transparent;
+        }
+        input {
+            width: 348px;
+            border: none;
+            background: gray;
+            padding: 16px;
+            margin: 13px;
+            border-radius: 10px;
+            font-size: xx-large;
+            text-align: right;
+            /* border: 2px solid red; */
+        }
+        button {
+            height: 70px;
+            width: 70px;
+            margin: 10px;
+            border-radius: 50%;
+            border: none;
+            box-shadow: 0px 2px 2px rgba(255, 255, 255, 0.2), -1px -1px 3px rgba(0, 0, 0, 1.5);
+            background: gray;
+            font-size: xx-large;
+            color: white;
+        }
+        input::placeholder {
+            color: white;
+            font-size: 40px;
+            padding-left: 280px;
+        }
+        .operator {
+            background-color: #2d5f2d;
+        }
+        .equal {
+            background-color: #cd8705;
+        }
+        .ac {
+            background-color: #cb1616;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="calculator">
+        <input type="text" id="inputbox">
+        <div class="button">
+            <button class="ac">AC</button>
+            <button class="operator">Del</button>
+            <button class="operator">%</button>
+            <button class="operator">/</button>
+        </div>
+        <div class="button">
+            <button>7</button>
+            <button>8</button>
+            <button>9</button>
+            <button class="operator">*</button>
+        </div>
+        <div class="button">
+            <button>6</button>
+            <button>5</button>
+            <button>4</button>
+            <button class="operator">-</button>
+        </div>
+        <div class="button">
+            <button>3</button>
+            <button>2</button>
+            <button>1</button>
+            <button class="operator">+</button>
+        </div>
+        <div class="button">
+            <button>00</button>
+            <button>0</button>
+            <button>.</button>
+            <button class="equal">=</button>
+        </div>
+    </div>
+    <script>
+        let input = document.getElementById('inputbox')
+        let buttons = document.querySelectorAll('button')
+        let string = ""
+        let arr = Array.from(buttons)
+        arr.forEach(button => {
+            button.addEventListener('click', (e) => {
+                if (e.target.innerHTML == '=') {
+                    string = eval(string)
+                    input.value = string
+                }
+                else if (e.target.innerHTML == 'AC') {
+                    string = ""
+                    input.value = string
+                }
+                else if (e.target.innerHTML == 'Del') {
+                    string = string.slice(0, -1);
+                    input.value = string
+                }
+                else {
+                    string += e.target.innerHTML
+                    input.value = string
+                }
+            })
+        })
+    </script>
+</body>
+
+</html>
